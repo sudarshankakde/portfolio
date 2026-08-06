@@ -216,9 +216,10 @@ function ReadProject() {
               textColor="#c4c4c4"
               markerColor="#6c6c6c"
               defaultActive={0}
-              proximityRadius={120}
-              maxShift={25}
-              fontSize={1.0}
+              proximityRadius={75}
+              maxShift={10}
+              markerLength={36}
+              fontSize={0.9}
               onItemClick={(index, label) => handleSectionClick(index, label)}
             />
           </div>
