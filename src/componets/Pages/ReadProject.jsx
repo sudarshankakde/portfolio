@@ -206,7 +206,7 @@ function ReadProject() {
       {/* Main Layout Container with LineSidebar Table of Contents */}
       <div className="flex flex-col lg:flex-row w-full max-w-[90%] mx-auto gap-6 lg:gap-8 justify-center pt-2 pb-12">
         {/* Sidebar Column (stretches to full article height) */}
-        <div className="hidden lg:block min-w-[200px] shrink-0">
+        <div className="hidden lg:block min-w-[200px] max-w-[25vw] shrink-0">
           {/* Sticky Desktop LineSidebar ToC */}
           <div className="sticky top-24 z-20 pt-2">
             <LineSidebar
@@ -220,6 +220,7 @@ function ReadProject() {
               maxShift={10}
               markerLength={36}
               fontSize={0.9}
+              maxWidth="25vw"
               onItemClick={(index, label) => handleSectionClick(index, label)}
             />
           </div>

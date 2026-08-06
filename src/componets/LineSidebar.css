@@ -8,11 +8,13 @@
   --max-shift: 10px;
   --item-gap: 16px;
   --font-size: 0.925rem;
+  --max-width: 25vw;
   --smoothing: 100ms;
 
   position: relative;
   display: flex;
   justify-content: flex-start;
+  max-width: var(--max-width);
 }
 
 .line-sidebar--markers {
@@ -48,13 +50,20 @@
   position: relative;
   display: inline-flex;
   align-items: baseline;
+  max-width: var(--max-width);
   font-size: var(--font-size);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.35;
   color: color-mix(in srgb, var(--accent-color) calc(var(--effect, 0) * 100%), var(--text-color));
   transform: translate3d(calc(var(--effect, 0) * var(--max-shift)), 0, 0);
   will-change: transform, color;
   transition: text-shadow 0.2s ease;
+}
+
+.line-sidebar__text {
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .line-sidebar__item--active .line-sidebar__label,
@@ -69,6 +78,7 @@
   font-size: 0.85em;
   opacity: calc(0.5 + var(--effect, 0) * 0.5);
   color: color-mix(in srgb, var(--accent-color) calc(var(--effect, 0) * 100%), currentColor);
+  flex-shrink: 0;
 }
 
 .line-sidebar__item--active .line-sidebar__index,
@@ -79,7 +89,7 @@
 
 .line-sidebar__marker {
   position: absolute;
-  top: 50%;
+  top: 0.7em;
   left: calc(-1 * var(--marker-length) - var(--marker-gap));
   height: 1.5px;
   width: var(--marker-length);

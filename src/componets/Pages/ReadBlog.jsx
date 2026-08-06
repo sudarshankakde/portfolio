@@ -239,7 +239,7 @@ function ReadBlog() {
       {/* Main Layout Container with LineSidebar Table of Contents */}
       <div className="flex flex-col lg:flex-row w-full max-w-[90%] mx-auto gap-8 justify-center pt-4 pb-20">
         {/* Sidebar Column (stretches to full article height) */}
-        <div className="hidden lg:block min-w-[220px] shrink-0">
+        <div className="hidden lg:block min-w-[200px] max-w-[25vw] shrink-0">
           {/* Sticky Desktop LineSidebar ToC */}
           <div className="sticky top-24 z-20 pt-4">
             <LineSidebar
@@ -253,6 +253,7 @@ function ReadBlog() {
               maxShift={10}
               markerLength={36}
               fontSize={0.9}
+              maxWidth="25vw"
               onItemClick={(index, label) => handleSectionClick(index, label)}
             />
           </div>

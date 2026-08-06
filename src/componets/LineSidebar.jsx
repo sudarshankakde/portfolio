@@ -38,6 +38,7 @@ const LineSidebar = ({
   scaleTick = true,
   itemGap = 16,
   fontSize = 0.925,
+  maxWidth = '25vw',
   smoothing = 100,
   defaultActive = null,
   active,
@@ -156,6 +157,7 @@ const LineSidebar = ({
         '--max-shift': `${maxShift}px`,
         '--item-gap': `${itemGap}px`,
         '--font-size': `${fontSize}rem`,
+        '--max-width': typeof maxWidth === 'number' ? `${maxWidth}px` : maxWidth,
         '--smoothing': `${smoothing}ms`
       }}
     >
