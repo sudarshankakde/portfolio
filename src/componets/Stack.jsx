@@ -11,15 +11,16 @@ function Stack(props) {
           <span>My Stack.</span>
         </h2>
         <div className="">
-          <div
-            className="scroller md:max-w-[70vw] max-w-[85vw]"
-            data-speed="mediam"
-            data-animated
-          >
-            <ul className="tag-list scroller__inner">
-              {stack.map((tool, index) => {
-                return (
-                  <>
+          {(() => {
+            const shouldAnimate = stack && stack.length > 4;
+            return (
+              <div
+                className="scroller md:max-w-[70vw] max-w-[85vw]"
+                data-speed="mediam"
+                data-animated={shouldAnimate ? "true" : "false"}
+              >
+                <ul className={`tag-list scroller__inner ${!shouldAnimate ? 'flex-wrap justify-center' : ''}`}>
+                  {stack.map((tool, index) => (
                     <li key={index}>
                       <img
                         src={tool.logo && (tool.logo.startsWith("http://") || tool.logo.startsWith("https://")) ? tool.logo : MediaUrl + tool.logo}
@@ -27,24 +28,20 @@ function Stack(props) {
                         className="w-10 h-10"
                       />
                     </li>
-                  </>
-                );
-              })}
-              {stack.map((tool, index) => {
-                return (
-                  <>
-                    <li key={index} aria-hidden>
+                  ))}
+                  {shouldAnimate && stack.map((tool, index) => (
+                    <li key={`dup-${index}`} aria-hidden>
                       <img
                         src={tool.logo && (tool.logo.startsWith("http://") || tool.logo.startsWith("https://")) ? tool.logo : MediaUrl + tool.logo}
                         alt={tool.toolName}
                         className="w-10 h-10"
                       />
                     </li>
-                  </>
-                );
-              })}
-            </ul>
-          </div>
+                  ))}
+                </ul>
+              </div>
+            );
+          })()}
         </div>
         <div className="flex flex-row items-center gap-2 my-2">
           <div className="md:text-lg font-semibold  tracking-tight  gap-1 md:opacity-80  opacity-90 md:w-[70%] w-[85%] mx-auto text-justify relative text-base">

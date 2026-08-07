@@ -313,52 +313,60 @@ function ReadProject() {
               )}
             </div>
 
-            {/* Technologies & Stack Infinite Sliding Marquee Bar */}
-            {(tools.length > 0 || project.skills) && (
-              <div id="technologies-section" className="w-full mt-8 mb-4 border border-[#303034] black-gradient rounded-2xl p-4 overflow-hidden">
-                <div className="flex items-center justify-between mb-3 px-1">
-                  <h3 className="text-xs font-bold tracking-widest uppercase text-[#aed2ff] font-mono flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#9676ce] animate-ping"></span>
-                    Technologies & Tools Stack
-                  </h3>
-                  <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest">
-                    {tools.length > 0 ? `${tools.length} Tools Used` : "Skills"}
-                  </span>
-                </div>
+            {/* Technologies & Stack Bar */}
+            {(tools.length > 0 || project.skills) && (() => {
+              const skillsList = project.skills ? project.skills.split(",").map(s => s.trim()).filter(Boolean) : [];
+              const totalItemsCount = tools.length > 0 ? tools.length : skillsList.length;
+              const shouldAnimate = totalItemsCount > 4;
+              const displayTools = shouldAnimate ? tools.concat(tools).concat(tools) : tools;
+              const displaySkills = shouldAnimate ? skillsList.concat(skillsList).concat(skillsList) : skillsList;
 
-                <div className="scroller w-full" data-speed="fast" data-animated="true">
-                  <ul className="scroller__inner flex items-center gap-3 py-1">
-                    {tools.length > 0 ? (
-                      tools.concat(tools).concat(tools).map((t, i) => (
-                        <li key={i} className="group shrink-0 flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 hover:bg-white/10 hover:border-[#9676ce]/50 transition-all duration-300">
-                          {t.logo ? (
-                            <img
-                              src={resolveImg(t.logo)}
-                              alt={t.name}
-                              className="w-5 h-5 object-contain brightness-0 invert opacity-75 group-hover:opacity-100 transition-opacity duration-200"
-                              loading="lazy"
-                            />
-                          ) : (
-                            <span className="text-xs">🛠</span>
-                          )}
-                          <div className="flex flex-col text-left">
-                            <span className="text-xs font-semibold text-white tracking-tight leading-tight">{t.name}</span>
-                            <span className="text-[9px] font-mono text-white/40 uppercase leading-none mt-0.5">{t.type}</span>
-                          </div>
-                        </li>
-                      ))
-                    ) : (
-                      project.skills?.split(",").concat(project.skills?.split(",")).concat(project.skills?.split(",")).map((s, i) => (
-                        <li key={i} className="shrink-0 flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#9676ce]"></span>
-                          <span className="text-xs font-mono text-white/90 capitalize">{s.trim()}</span>
-                        </li>
-                      ))
-                    )}
-                  </ul>
+              return (
+                <div id="technologies-section" className="w-full mt-8 mb-4 border border-[#303034] black-gradient rounded-2xl p-4 overflow-hidden">
+                  <div className="flex items-center justify-between mb-3 px-1">
+                    <h3 className="text-xs font-bold tracking-widest uppercase text-[#aed2ff] font-mono flex items-center gap-2">
+                      <span className={`w-2 h-2 rounded-full bg-[#9676ce] ${shouldAnimate ? 'animate-ping' : ''}`}></span>
+                      Technologies & Tools Stack
+                    </h3>
+                    <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest">
+                      {tools.length > 0 ? `${tools.length} Tools Used` : "Skills"}
+                    </span>
+                  </div>
+
+                  <div className="scroller w-full" data-speed="fast" data-animated={shouldAnimate ? "true" : "false"}>
+                    <ul className={`scroller__inner flex items-center gap-3 py-1 ${!shouldAnimate ? 'flex-wrap' : ''}`}>
+                      {tools.length > 0 ? (
+                        displayTools.map((t, i) => (
+                          <li key={i} className="group shrink-0 flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 hover:bg-white/10 hover:border-[#9676ce]/50 transition-all duration-300">
+                            {t.logo ? (
+                              <img
+                                src={resolveImg(t.logo)}
+                                alt={t.name}
+                                className="w-5 h-5 object-contain brightness-0 invert opacity-75 group-hover:opacity-100 transition-opacity duration-200"
+                                loading="lazy"
+                              />
+                            ) : (
+                              <span className="text-xs">🛠</span>
+                            )}
+                            <div className="flex flex-col text-left">
+                              <span className="text-xs font-semibold text-white tracking-tight leading-tight">{t.name}</span>
+                              <span className="text-[9px] font-mono text-white/40 uppercase leading-none mt-0.5">{t.type}</span>
+                            </div>
+                          </li>
+                        ))
+                      ) : (
+                        displaySkills.map((s, i) => (
+                          <li key={i} className="shrink-0 flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#9676ce]"></span>
+                            <span className="text-xs font-mono text-white/90 capitalize">{s}</span>
+                          </li>
+                        ))
+                      )}
+                    </ul>
+                  </div>
                 </div>
-              </div>
-            )}
+              );
+            })()}
           </div>
 
           {/* Other Projects Recommendation */}
