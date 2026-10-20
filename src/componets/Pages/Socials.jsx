@@ -101,9 +101,10 @@ export default function Socials() {
         touchZoom: false,
       });
 
-      // Add CartoDB Voyager tile layer which matches the warm beige/teal 'Become a Dinosaur' color scheme
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png", {
+      // Add OpenStreetMap tile layer (free, no API key required)
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(leafletMapRef.current);
 
       // Pulse green marker pin
