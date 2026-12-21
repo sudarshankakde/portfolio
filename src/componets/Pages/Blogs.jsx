@@ -221,9 +221,9 @@ function Blogs() {
                   <p className="text-sm font-mono">No articles found</p>
                 </div>
               ) : (
-                allBlogs.map((blog, index) => (
+                allBlogs.map((blog) => (
                   <div
-                    key={index}
+                    key={blog.slug || blog.title}
                     className="flex md:flex-row flex-col items-center w-full md:max-w-4xl justify-center border border-[#303034] black-gradient rounded-2xl mb-5 hover:border-[#9676ce]/40 transition-colors duration-300"
                   >
                     <NavLink

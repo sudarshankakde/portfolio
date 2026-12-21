@@ -406,6 +406,20 @@ export const StaggeredMenu = ({
               "S."
             )}
           </Link>
+          <span className="sm-zsh-divider" aria-hidden="true">/</span>
+          <button
+            type="button"
+            onClick={() => {
+              closeMenu();
+              window.dispatchEvent(new Event("open-dev-terminal"));
+            }}
+            aria-label="Open zsh developer terminal"
+            title="Open terminal (`)"
+            className="sm-zsh-trigger"
+          >
+            <span>zsh</span>
+            <span className="sm-zsh-cursor" aria-hidden="true">_</span>
+          </button>
         </div>
         <button
           ref={toggleBtnRef}

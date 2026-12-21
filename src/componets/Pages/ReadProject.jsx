@@ -1,20 +1,20 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { NavLink, useParams } from "react-router-dom";
-import { ApiBaseURL, MediaUrl } from "../..";
+import { ApiBaseURL } from "../..";
 import { ProjectArticleSkeleton } from "../SkeletonLoaders";
 import parse from "html-react-parser";
 import ScrollIndicator from "../ScrollIndicator";
 import WorkSnippetCard from "../WorkSnippetCard";
+import ImageLightbox from "../ImageLightbox";
+import { ProjectPrevNextNav, ProjectSnapshotBar } from "../ProjectCaseMeta";
 import { useQuery } from "@tanstack/react-query";
 import { PageSeo } from "../Seo";
 import LineSidebar from "../LineSidebar";
-
-function resolveImg(src) {
-  if (!src) return "";
-  return src.startsWith("http://") || src.startsWith("https://")
-    ? src
-    : MediaUrl + src;
-}
+import {
+  parseSkills,
+  pickRelatedProjects,
+  resolveProjectImg,
+} from "../projectUtils";
 
 function decodeEntities(str) {
   if (!str) return "";
@@ -29,6 +29,7 @@ function decodeEntities(str) {
 
 function ReadProject() {
   const { slug } = useParams();
+  const [lightboxImage, setLightboxImage] = useState(null);
 
   // Scroll to top on load or slug change
   useEffect(() => {
@@ -56,8 +57,7 @@ function ReadProject() {
         .then((res) => {
           if (!res.ok) throw new Error("Failed to load other projects");
           return res.json();
-        })
-        .then((json) => json.data ?? []),
+        }),
     staleTime: 1000 * 60 * 5,
   });
 
@@ -65,15 +65,29 @@ function ReadProject() {
   const body = project?.case_study ?? "";
   const tools = project?.tools ?? [];
 
-  const projectsList = Array.isArray(allProjectsQuery.data)
-    ? allProjectsQuery.data
-    : Array.isArray(allProjectsQuery.data?.data)
-    ? allProjectsQuery.data.data
-    : [];
+  const projectsList = useMemo(() => {
+    if (Array.isArray(allProjectsQuery.data)) return allProjectsQuery.data;
+    return Array.isArray(allProjectsQuery.data?.data)
+      ? allProjectsQuery.data.data
+      : [];
+  }, [allProjectsQuery.data]);
 
-  const otherProjects = projectsList
-    .filter((p) => p.slug !== slug)
-    .slice(0, 2);
+  const currentIdx = projectsList.findIndex((p) => p.slug === slug);
+  const prevProject = currentIdx > 0 ? projectsList[currentIdx - 1] : null;
+  const nextProject =
+    currentIdx >= 0 && currentIdx < projectsList.length - 1
+      ? projectsList[currentIdx + 1]
+      : null;
+
+  const otherProjects = useMemo(
+    () => pickRelatedProjects(projectsList, project, 2),
+    [projectsList, project]
+  );
+
+  const skillsList = useMemo(
+    () => parseSkills(project?.skills),
+    [project?.skills]
+  );
 
   // Dynamic Table of Contents sidebar items
   const sidebarItems = useMemo(() => {
@@ -198,7 +212,7 @@ function ReadProject() {
       <PageSeo
         title={`${project.name} Case Study`}
         description={project.summary || project.name}
-        image={resolveImg(project.Thumbnail)}
+        image={resolveProjectImg(project.Thumbnail)}
         url={`https://sudarshankakde.tech/project/${project.slug}`}
       />
 
@@ -239,18 +253,28 @@ function ReadProject() {
             <span className="text-white/80 truncate max-w-[200px] md:max-w-none">{project.name}</span>
           </nav>
 
-          {/* Thumbnail Hero */}
-          <div className="rounded-2xl overflow-hidden w-full mb-6 border border-white/5">
+          {/* Thumbnail Hero (click to zoom) */}
+          <button
+            type="button"
+            onClick={() =>
+              setLightboxImage({
+                src: resolveProjectImg(project.Thumbnail),
+                alt: project.name,
+              })
+            }
+            aria-label={`Zoom ${project.name} screenshot`}
+            className="group block rounded-2xl overflow-hidden w-full mb-6 border border-white/10 cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9676ce]"
+          >
             <img
-              src={resolveImg(project.Thumbnail)}
+              src={resolveProjectImg(project.Thumbnail)}
               alt={project.name}
-              className="w-full object-cover"
+              className="w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
               style={{ aspectRatio: "16/9" }}
               loading="eager"
               width="1200"
               height="675"
             />
-          </div>
+          </button>
 
           {/* Project Meta Info Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5 mb-6">
@@ -295,12 +319,30 @@ function ReadProject() {
             </div>
           </div>
 
+          {/* Project Snapshot Bar */}
+          <ProjectSnapshotBar
+            project={project}
+            skillsCount={skillsList.length}
+            toolsCount={tools.length}
+          />
+
           {/* Content & Case Study */}
           <div className="w-full mb-8">
             {/* Main Case Study Content */}
-            <div id="case-study-section" className="w-full">
+            <div
+              id="case-study-section"
+              className="w-full"
+              onClick={(event) => {
+                if (event.target.tagName === "IMG") {
+                  setLightboxImage({
+                    src: event.target.currentSrc || event.target.src,
+                    alt: event.target.alt || project.name,
+                  });
+                }
+              }}
+            >
               {body ? (
-                <div className="prose-blog text-white/85 leading-relaxed text-[15px]">
+                <div className="prose-blog text-white/85 leading-relaxed text-[15px] [&_img]:cursor-zoom-in">
                   {parse(body)}
                 </div>
               ) : (
@@ -314,8 +356,7 @@ function ReadProject() {
             </div>
 
             {/* Technologies & Stack Bar */}
-            {(tools.length > 0 || project.skills) && (() => {
-              const skillsList = project.skills ? project.skills.split(",").map(s => s.trim()).filter(Boolean) : [];
+            {(tools.length > 0 || skillsList.length > 0) && (() => {
               const totalItemsCount = tools.length > 0 ? tools.length : skillsList.length;
               const shouldAnimate = totalItemsCount > 4;
               const displayTools = shouldAnimate ? tools.concat(tools).concat(tools) : tools;
@@ -340,7 +381,7 @@ function ReadProject() {
                           <li key={i} className="group shrink-0 flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 hover:bg-white/10 hover:border-[#9676ce]/50 transition-all duration-300">
                             {t.logo ? (
                               <img
-                                src={resolveImg(t.logo)}
+                                src={resolveProjectImg(t.logo)}
                                 alt={t.name}
                                 className="w-5 h-5 object-contain brightness-0 invert opacity-75 group-hover:opacity-100 transition-opacity duration-200"
                                 loading="lazy"
@@ -369,23 +410,32 @@ function ReadProject() {
             })()}
           </div>
 
-          {/* Other Projects Recommendation */}
+          {/* Prev / Next Project Navigation */}
+          <ProjectPrevNextNav
+            prevProject={prevProject}
+            nextProject={nextProject}
+          />
+
+          {/* Related Projects Recommendation */}
           {otherProjects.length > 0 && (
             <div id="other-projects-section" className="w-full mt-8 pt-10 border-t border-white/10">
               <h3 className="text-2xl font-bold tracking-tight text-white mb-8 text-center md:text-left">
-                Other Projects
+                Related Projects
               </h3>
-              <div className="flex flex-col md:flex-row gap-8 justify-center items-stretch w-full">
-                {otherProjects.map((p, index) => (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full justify-items-center">
+                {otherProjects.map((p) => (
                   <WorkSnippetCard
-                    key={index}
+                    key={p.slug || p.name}
                     slug={p.slug}
                     has_case_study={p.has_case_study}
                     Thumbnail={p.Thumbnail}
                     title={p.name}
                     link={p.link}
+                    github_link={p.github_link}
                     skills={p.skills}
                     projectType={p.projectType}
+                    summary={p.summary}
+                    doneOn={p.doneOn}
                   />
                 ))}
               </div>
@@ -393,6 +443,10 @@ function ReadProject() {
           )}
         </article>
       </div>
+      <ImageLightbox
+        image={lightboxImage}
+        onClose={() => setLightboxImage(null)}
+      />
     </div>
   );
 }

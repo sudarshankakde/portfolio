@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import Stack from "../Stack";
 import WorkSnippetCard from "../WorkSnippetCard";
 import AboutMeCard from "../AboutMeCard";
@@ -16,35 +16,34 @@ gsap.registerPlugin(CSSPlugin, ScrollTrigger);
 
 export default function Home() {
   // projects load
-  const [projects, setProjects] = useState([]);
   const projectsQuery = useQuery({
     queryKey: ["Projects"],
-    queryFn: () => {
-      return fetch(`${ApiBaseURL}api/projects`)
-        .then((res) => {
-          return res.json();
-        })
-        .then((data) => {
-          setProjects(data.data);
-          return data;
-        });
-    },
+    queryFn: () =>
+      fetch(`${ApiBaseURL}api/projects`).then((res) => {
+        if (!res.ok) throw new Error("Failed to load projects");
+        return res.json();
+      }),
   });
+  const projects = Array.isArray(projectsQuery.data)
+    ? projectsQuery.data
+    : Array.isArray(projectsQuery.data?.data)
+    ? projectsQuery.data.data
+    : [];
+
   // stack Load
-  const [stack, setStack] = useState([]);
   const stackQuery = useQuery({
     queryKey: ["Stack"],
-    queryFn: () => {
-      return fetch(`${ApiBaseURL}api/stack`)
-        .then((res) => {
-          return res.json();
-        })
-        .then((data) => {
-          setStack(data.data);
-          return data;
-        });
-    },
+    queryFn: () =>
+      fetch(`${ApiBaseURL}api/stack`).then((res) => {
+        if (!res.ok) throw new Error("Failed to load stack");
+        return res.json();
+      }),
   });
+  const stack = Array.isArray(stackQuery.data)
+    ? stackQuery.data
+    : Array.isArray(stackQuery.data?.data)
+    ? stackQuery.data.data
+    : [];
 
   const { data: galleryData } = useQuery({
     queryKey: ["GalleryImages"],
@@ -202,24 +201,25 @@ export default function Home() {
           <span>WORK SNIPPETS.</span>
         </h2>
         <div
-          className="flex flex-row flex-wrap justify-center items-center gap-x-7 gap-y-10  "
+          className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-6xl px-4 justify-items-center"
           id="portfolio"
         >
           {!projectsQuery.isLoading ? (
-            projects.slice(0, 4).map((project, index) => {
-              return (
-                <WorkSnippetCard
-                  key={index}
-                  slug={project.slug}
-                  has_case_study={project.has_case_study}
-                  Thumbnail={project.Thumbnail}
-                  title={project.name}
-                  link={project.link}
-                  skills={project.skills}
-                  projectType={project.projectType}
-                />
-              );
-            })
+            projects.slice(0, 4).map((project) => (
+              <WorkSnippetCard
+                key={project.slug || project.name}
+                slug={project.slug}
+                has_case_study={project.has_case_study}
+                Thumbnail={project.Thumbnail}
+                title={project.name}
+                link={project.link}
+                github_link={project.github_link}
+                skills={project.skills}
+                projectType={project.projectType}
+                summary={project.summary}
+                doneOn={project.doneOn}
+              />
+            ))
           ) : (
             <>
               {Array.from({ length: 4 }).map((_, i) => (

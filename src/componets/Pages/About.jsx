@@ -4,7 +4,7 @@ import Background from "../Background";
 import TallyForm from "../TallyForm";
 import { PageSeo } from "../Seo";
 import CircularGallery from "../CircularGallery";
-import CardSwap, { Card } from "../CardSwap";
+import ApproachSection from "../ApproachSection";
 import { useQuery } from "@tanstack/react-query";
 import { ApiBaseURL } from "../..";
 
@@ -45,6 +45,41 @@ const defaultServices = [
     title: "Cloud & DevOps Infrastructure",
     description: "Configuring Linux VPS environments with Nginx, Gunicorn, Docker containers, AWS (EC2, S3), and SSL security for reliable, high-availability deployments.",
     icon: "☁️"
+  },
+  {
+    title: "Cross-Platform Mobile Apps",
+    description: "Building responsive Android and iOS applications using Flutter, Dart, and Firebase with clean state management and reliable API integrations.",
+    icon: "📱"
+  },
+  {
+    title: "RAG Copilots & Workflow Automation",
+    description: "Developing internal AI assistants, document search pipelines, and custom API integrations that connect LLMs, webhooks, and third-party tools.",
+    icon: "🧠"
+  },
+  {
+    title: "MVP Prototyping & Rapid Launches",
+    description: "Taking startup ideas from database schema and UI wireframes to a working React, FastAPI, or Django MVP deployed live on a VPS with SSL.",
+    icon: "🚀"
+  },
+  {
+    title: "API Design & Third-Party Integrations",
+    description: "Crafting clean RESTful APIs (FastAPI / DRF), webhooks, payment/CRM integrations, mock API servers, and automated workflows to replace manual tasks.",
+    icon: "🔌"
+  },
+  {
+    title: "Interactive Web Experiences",
+    description: "Creating memorable portfolios, product launches, and creative websites powered by GSAP, Framer Motion, WebGL/Canvas, and polished micro-interactions.",
+    icon: "✨"
+  },
+  {
+    title: "Codebase Audits & Technical Consulting",
+    description: "Reviewing slow APIs, N+1 queries, security gaps, messy React state, and bloated bundles — delivering practical refactors and architecture guidance.",
+    icon: "🔍"
+  },
+  {
+    title: "Deployment Migrations & Managed VPS",
+    description: "Moving apps off shared hosting into Dockerized Nginx, Gunicorn, SSL, CI/CD pipelines, monitoring, and automated backup setups.",
+    icon: "🛠️"
   }
 ];
 
@@ -115,128 +150,7 @@ function About() {
       </div>
 
       {/* My Approach to Work on Projects Section */}
-      <div className="my-24 w-[90%] max-w-7xl mx-auto z-10 relative">
-        <h2 className="md:text-6xl text-5xl mb-4 font-Kalnia z-50 select-none">
-          My Approach to Work
-        </h2>
-        <p className="text-white/60 text-sm md:text-base font-mono mb-16 max-w-2xl mx-auto">
-          How I turn complex ideas into scalable, beautiful digital products step-by-step
-        </p>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[500px]">
-          {/* Left Column: Process Breakdown */}
-          <div className=" flex-col gap-6 text-start hidden lg:flex">
-            <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md hover:border-[#9676ce]/40 transition-all duration-300">
-              <span className="text-xs font-mono tracking-widest text-[#9676ce] uppercase font-bold">01. Discovery & Strategy</span>
-              <h3 className="text-xl font-bold text-white mt-1 mb-2">Understand the Core Problem</h3>
-              <p className="text-sm text-white/70 leading-relaxed font-sans">
-                Deep dive into product goals, target audience, technical constraints, and defining MVP requirements.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md hover:border-[#9676ce]/40 transition-all duration-300">
-              <span className="text-xs font-mono tracking-widest text-[#9676ce] uppercase font-bold">02. Architecture & Design</span>
-              <h3 className="text-xl font-bold text-white mt-1 mb-2">Component & Database Blueprint</h3>
-              <p className="text-sm text-white/70 leading-relaxed font-sans">
-                Craft clean React component trees, design systems, RESTful Django backend APIs, and efficient database schemas.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md hover:border-[#9676ce]/40 transition-all duration-300">
-              <span className="text-xs font-mono tracking-widest text-[#9676ce] uppercase font-bold">03. Development & Polish</span>
-              <h3 className="text-xl font-bold text-white mt-1 mb-2">Clean Code & Smooth Interactions</h3>
-              <p className="text-sm text-white/70 leading-relaxed font-sans">
-                Iterative building with modern WebGL/Canvas micro-animations, accessible UI, state management, and strict performance checks.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md hover:border-[#9676ce]/40 transition-all duration-300">
-              <span className="text-xs font-mono tracking-widest text-[#9676ce] uppercase font-bold">04. Deployment & Growth</span>
-              <h3 className="text-xl font-bold text-white mt-1 mb-2">Launch, Audit & Scale</h3>
-              <p className="text-sm text-white/70 leading-relaxed font-sans">
-                Production deployment on VPS with Nginx/Gunicorn, SSL certificates, performance optimization, and continuous updates.
-              </p>
-            </div>
-          </div>
-
-          {/* Right Column: CardSwap Component */}
-          <div className="relative w-full h-[450px] flex items-center justify-center overflow-visible">
-            <CardSwap
-              width={340}
-              height={380}
-              cardDistance={35}
-              verticalDistance={45}
-              delay={isMobile ? 3500 : 4500}
-              pauseOnHover={true}
-              skewAmount={4}
-            >
-              <Card className="p-6 flex flex-col justify-between border border-[#9676ce]/30 bg-[#12101a] rounded-2xl shadow-2xl">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#9676ce]/20 flex items-center justify-center text-2xl mb-4">
-                    💡
-                  </div>
-                  <span className="text-xs font-mono text-[#9676ce] tracking-widest uppercase font-bold">Step 01</span>
-                  <h3 className="text-2xl font-bold text-white mt-1 mb-3">Discovery</h3>
-                  <p className="text-sm text-white/70 leading-relaxed">
-                    Analyzing requirements, system constraints, user journeys, and establishing key milestones.
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 pt-4 border-t border-white/10 text-xs font-mono text-white/40">
-                  <span>Research</span> &bull; <span>Strategy</span> &bull; <span>Scope</span>
-                </div>
-              </Card>
-
-              <Card className="p-6 flex flex-col justify-between border border-[#9676ce]/30 bg-[#12101a] rounded-2xl shadow-2xl">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#9676ce]/20 flex items-center justify-center text-2xl mb-4">
-                    🎨
-                  </div>
-                  <span className="text-xs font-mono text-[#9676ce] tracking-widest uppercase font-bold">Step 02</span>
-                  <h3 className="text-2xl font-bold text-white mt-1 mb-3">Architecture</h3>
-                  <p className="text-sm text-white/70 leading-relaxed">
-                    Structuring API schemas, reusable React components, and responsive design systems.
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 pt-4 border-t border-white/10 text-xs font-mono text-white/40">
-                  <span>UI/UX</span> &bull; <span>APIs</span> &bull; <span>DB Schema</span>
-                </div>
-              </Card>
-
-              <Card className="p-6 flex flex-col justify-between border border-[#9676ce]/30 bg-[#12101a] rounded-2xl shadow-2xl">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#9676ce]/20 flex items-center justify-center text-2xl mb-4">
-                    ⚡
-                  </div>
-                  <span className="text-xs font-mono text-[#9676ce] tracking-widest uppercase font-bold">Step 03</span>
-                  <h3 className="text-2xl font-bold text-white mt-1 mb-3">Execution</h3>
-                  <p className="text-sm text-white/70 leading-relaxed">
-                    Writing clean modular code, adding micro-interactions, and optimizing bundle performance.
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 pt-4 border-t border-white/10 text-xs font-mono text-white/40">
-                  <span>React</span> &bull; <span>Django</span> &bull; <span>WebGL</span>
-                </div>
-              </Card>
-
-              <Card className="p-6 flex flex-col justify-between border border-[#9676ce]/30 bg-[#12101a] rounded-2xl shadow-2xl">
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#9676ce]/20 flex items-center justify-center text-2xl mb-4">
-                    🚀
-                  </div>
-                  <span className="text-xs font-mono text-[#9676ce] tracking-widest uppercase font-bold">Step 04</span>
-                  <h3 className="text-2xl font-bold text-white mt-1 mb-3">Deployment</h3>
-                  <p className="text-sm text-white/70 leading-relaxed">
-                    Production VPS hosting, SSL security, performance tuning, and analytics integration.
-                  </p>
-                </div>
-                <div className="flex items-center gap-2 pt-4 border-t border-white/10 text-xs font-mono text-white/40">
-                  <span>Nginx</span> &bull; <span>VPS</span> &bull; <span>Analytics</span>
-                </div>
-              </Card>
-            </CardSwap>
-          </div>
-        </div>
-      </div>
+      <ApproachSection isMobile={isMobile} />
 
       {/* Dynamic Services Section */}
       <div className="my-24 w-[90%] max-w-7xl mx-auto z-10 relative">

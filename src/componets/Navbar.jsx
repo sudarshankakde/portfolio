@@ -27,8 +27,8 @@ export const NavListItems = [
     link: "/blog"
   },
   {
-    label: "Socials",
-    link: "/socials"
+    label: "Arcade",
+    link: "/arcade"
   },
   {
     label: "Contact",
@@ -39,7 +39,7 @@ export const NavListItems = [
 const socialItems = [
   { label: "GitHub", link: "https://github.com/sudarshankakde" },
   { label: "LinkedIn", link: "https://linkedin.com/in/sudarshan-kakde-510b15194" },
-  { label: "Instagram", link: "https://instagram.com/sudarshan_kakde_" }
+  { label: "Instagram", link: "https://www.instagram.com/sudarshan_kakde_/" }
 ];
 
 export default function Navbar() {

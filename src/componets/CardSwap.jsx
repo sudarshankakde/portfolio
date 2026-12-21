@@ -29,6 +29,12 @@ const placeNow = (el, slot, skew) => {
   });
 };
 
+const buildOrderFrom = (currentOrder, targetIdx) => {
+  const pos = currentOrder.indexOf(targetIdx);
+  if (pos <= 0) return currentOrder;
+  return [...currentOrder.slice(pos), ...currentOrder.slice(0, pos)];
+};
+
 const CardSwap = ({
   width = 500,
   height = 400,
@@ -36,6 +42,8 @@ const CardSwap = ({
   verticalDistance = 50,
   delay = 4000,
   pauseOnHover = true,
+  activeIndex = null,
+  onActiveChange,
   onCardClick,
   skewAmount = 4,
   easing = 'elastic',
@@ -72,6 +80,18 @@ const CardSwap = ({
   const tlRef = useRef(null);
   const intervalRef = useRef();
   const container = useRef(null);
+  const animateToOrderRef = useRef(null);
+  const isHoveredDeckRef = useRef(false);
+  const activeIndexRef = useRef(activeIndex);
+  const onActiveChangeRef = useRef(onActiveChange);
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
+  useEffect(() => {
+    onActiveChangeRef.current = onActiveChange;
+  }, [onActiveChange]);
 
   useEffect(() => {
     const total = refs.length;
@@ -80,24 +100,45 @@ const CardSwap = ({
         placeNow(r.current, makeSlot(i, cardDistance, verticalDistance, total), skewAmount);
       }
     });
+    onActiveChangeRef.current?.(order.current[0] ?? 0);
 
-    const swap = () => {
+    const animateToOrder = (targetIdx) => {
       if (order.current.length < 2) return;
+      const currentOrder = order.current;
+      const pos =
+        typeof targetIdx === 'number' && targetIdx >= 0 && targetIdx < currentOrder.length
+          ? currentOrder.indexOf(targetIdx)
+          : 1;
 
-      const [front, ...rest] = order.current;
-      const elFront = refs[front]?.current;
-      if (!elFront) return;
+      if (pos <= 0) return;
+
+      const exiting = currentOrder.slice(0, pos);
+      const nextOrder = buildOrderFrom(currentOrder, currentOrder[pos]);
+      const promoting = nextOrder.slice(0, nextOrder.length - exiting.length);
+
+      tlRef.current?.kill();
+      order.current = nextOrder;
+      onActiveChangeRef.current?.(nextOrder[0]);
+
       const tl = gsap.timeline();
       tlRef.current = tl;
 
-      tl.to(elFront, {
-        y: '+=450',
-        duration: config.durDrop,
-        ease: config.ease
+      exiting.forEach((idx, i) => {
+        const el = refs[idx]?.current;
+        if (!el) return;
+        tl.to(
+          el,
+          {
+            y: 450,
+            duration: config.durDrop,
+            ease: config.ease
+          },
+          i * 0.06
+        );
       });
 
       tl.addLabel('promote', `-=${config.durDrop * config.promoteOverlap}`);
-      rest.forEach((idx, i) => {
+      promoting.forEach((idx, i) => {
         const el = refs[idx]?.current;
         if (!el) return;
         const slot = makeSlot(i, cardDistance, verticalDistance, refs.length);
@@ -115,44 +156,56 @@ const CardSwap = ({
         );
       });
 
-      const backSlot = makeSlot(refs.length - 1, cardDistance, verticalDistance, refs.length);
       tl.addLabel('return', `promote+=${config.durMove * config.returnDelay}`);
-      tl.call(
-        () => {
-          gsap.set(elFront, { zIndex: backSlot.zIndex });
-        },
-        undefined,
-        'return'
-      );
-      tl.to(
-        elFront,
-        {
-          x: backSlot.x,
-          y: backSlot.y,
-          z: backSlot.z,
-          duration: config.durReturn,
-          ease: config.ease
-        },
-        'return'
-      );
-
-      tl.call(() => {
-        order.current = [...rest, front];
+      exiting.forEach((idx) => {
+        const el = refs[idx]?.current;
+        if (!el) return;
+        const backSlot = makeSlot(nextOrder.indexOf(idx), cardDistance, verticalDistance, refs.length);
+        tl.call(
+          () => {
+            gsap.set(el, { zIndex: backSlot.zIndex });
+          },
+          undefined,
+          'return'
+        );
+        tl.to(
+          el,
+          {
+            x: backSlot.x,
+            y: backSlot.y,
+            z: backSlot.z,
+            duration: config.durReturn,
+            ease: config.ease
+          },
+          'return'
+        );
       });
     };
 
-    intervalRef.current = window.setInterval(swap, delay);
+    animateToOrderRef.current = animateToOrder;
+
+    const startAuto = () => {
+      clearInterval(intervalRef.current);
+      intervalRef.current = window.setInterval(() => {
+        if (activeIndexRef.current !== null || isHoveredDeckRef.current) return;
+        animateToOrder();
+      }, delay);
+    };
+
+    startAuto();
 
     if (pauseOnHover) {
       const node = container.current;
-      if (!node) return;
+      if (!node) return () => clearInterval(intervalRef.current);
       const pause = () => {
+        isHoveredDeckRef.current = true;
         tlRef.current?.pause();
         clearInterval(intervalRef.current);
       };
       const resume = () => {
+        isHoveredDeckRef.current = false;
         tlRef.current?.play();
-        intervalRef.current = window.setInterval(swap, delay);
+        startAuto();
       };
       node.addEventListener('mouseenter', pause);
       node.addEventListener('mouseleave', resume);
@@ -160,11 +213,21 @@ const CardSwap = ({
         node.removeEventListener('mouseenter', pause);
         node.removeEventListener('mouseleave', resume);
         clearInterval(intervalRef.current);
+        tlRef.current?.kill();
       };
     }
-    return () => clearInterval(intervalRef.current);
+    return () => {
+      clearInterval(intervalRef.current);
+      tlRef.current?.kill();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cardDistance, verticalDistance, delay, pauseOnHover, skewAmount, easing]);
+
+  useEffect(() => {
+    if (typeof activeIndex === 'number') {
+      animateToOrderRef.current?.(activeIndex);
+    }
+  }, [activeIndex]);
 
   const rendered = childArr.map((child, i) =>
     isValidElement(child)

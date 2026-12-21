@@ -59,7 +59,66 @@
 .sm-logo {
   display: flex;
   align-items: center;
+  gap: 0.55rem;
   user-select: none;
+}
+
+.sm-zsh-divider {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9rem;
+  color: rgba(233, 233, 239, 0.25);
+  line-height: 1;
+  transform: translateY(1px);
+}
+
+.sm-zsh-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: rgba(233, 233, 239, 0.55);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  transform: translateY(2px);
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.sm-zsh-trigger:hover {
+  color: #aed2ff;
+}
+
+.sm-zsh-trigger:focus-visible {
+  outline: 2px solid var(--sm-accent, #9676ce);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.sm-zsh-cursor {
+  color: var(--sm-accent, #9676ce);
+  font-weight: 600;
+  animation: sm-zsh-blink 1.1s steps(1, end) infinite;
+}
+
+@keyframes sm-zsh-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-zsh-cursor {
+    animation: none;
+  }
 }
 
 .sm-toggle {

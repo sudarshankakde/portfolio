@@ -1,14 +1,15 @@
 import "./App.css";
-import { React } from "react";
+import React, { Suspense, lazy } from "react";
 import Navbar from "./componets/Navbar";
 import { Outlet } from "react-router-dom";
 import Footer from "./componets/Footer";
-// import Loader from ".././src/componets/Loader";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
 import DefaultSeo from "./componets/Seo";
 import ScrollToTop from "./componets/ScrollToTop";
 import { Analytics } from "@vercel/analytics/react";
+
+const DevTerminal = lazy(() => import("./componets/games/DevTerminal"));
 
 const queryClient = new QueryClient();
 function App() {
@@ -25,6 +26,9 @@ function App() {
             <Outlet />
           </div>
           <Footer />
+          <Suspense fallback={null}>
+            <DevTerminal />
+          </Suspense>
         </HelmetProvider>
       </QueryClientProvider>
     </div>
