@@ -12,7 +12,7 @@ const siteJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Sudarshan Kakde",
-  url: "https://sudarshankakde.tech/",
+  url: "https://www.sudarshankakde.com/",
   sameAs: [
     "https://github.com/sudarshankakde",
     "https://www.linkedin.com/in/sudarshan-kakde"

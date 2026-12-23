@@ -8,7 +8,7 @@ const defaultMeta = {
   keywords:
     "AI developer, LLM integration, Python backend engineer, Django developer, LangChain, RAG systems, OpenAI API, FastAPI, full stack developer, Sudarshan Kakde, Nagpur developer",
   author: "Sudarshan Kakde",
-  url: "https://sudarshankakde.tech/",
+  url: "https://www.sudarshankakde.com/",
   image: "%PUBLIC_URL%/logo.png",
 };
 

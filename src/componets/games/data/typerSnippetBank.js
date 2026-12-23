@@ -32,7 +32,7 @@ export const CODE_SNIPPETS = [
   { id: "fa08", lang: "FastAPI", title: "Router prefix", code: `router = APIRouter(prefix="/api/v1", tags=["projects"])` },
   { id: "fa09", lang: "FastAPI", title: "Background task", code: `bg.add_task(send_email, recipient, subject)` },
   { id: "fa10", lang: "FastAPI", title: "Async sleep", code: `await asyncio.sleep(0.5)` },
-  { id: "fa11", lang: "FastAPI", title: "CORS setup", code: `allow_origins=["https://sudarshankakde.tech"]` },
+  { id: "fa11", lang: "FastAPI", title: "CORS setup", code: `allow_origins=["https://www.sudarshankakde.com"]` },
   { id: "fa12", lang: "FastAPI", title: "Response model", code: `@router.get("/me", response_model=UserOut)` },
   { id: "fa13", lang: "FastAPI", title: "JSON error", code: `return JSONResponse(status_code=400, content={"ok": False})` },
   { id: "fa14", lang: "FastAPI", title: "Header read", code: `def check(x_api_key: str = Header(...)):` },

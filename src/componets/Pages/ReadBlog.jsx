@@ -215,7 +215,7 @@ function ReadBlog() {
         title={blog.title}
         description={blog.summary || blog.title}
         image={resolveImg(blog.image)}
-        url={`https://sudarshankakde.tech/blog/${blog.slug}`}
+        url={`https://www.sudarshankakde.com/blog/${blog.slug}`}
       >
         <script type="application/ld+json">
           {JSON.stringify({
@@ -228,7 +228,7 @@ function ReadBlog() {
             description: blog.summary,
             mainEntityOfPage: {
               "@type": "WebPage",
-              "@id": `https://sudarshankakde.tech/blog/${blog.slug}`,
+              "@id": `https://www.sudarshankakde.com/blog/${blog.slug}`,
             },
           })}
         </script>

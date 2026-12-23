@@ -213,7 +213,7 @@ function ReadProject() {
         title={`${project.name} Case Study`}
         description={project.summary || project.name}
         image={resolveProjectImg(project.Thumbnail)}
-        url={`https://sudarshankakde.tech/project/${project.slug}`}
+        url={`https://www.sudarshankakde.com/project/${project.slug}`}
       />
 
       <ScrollIndicator color="#9676ce" />

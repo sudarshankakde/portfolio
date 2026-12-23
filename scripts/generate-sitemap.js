@@ -2,9 +2,9 @@ const fs = require('fs');
 const path = require('path');
 
 // Base site URL - update if needed
-const siteUrl = process.env.SITE_URL || 'https://sudarshankakde.tech';
+const siteUrl = process.env.SITE_URL || 'https://www.sudarshankakde.com';
 
-const staticRoutes = ['/', '/about', '/blog', '/contact', '/project', '/resume', '/experience'];
+const staticRoutes = ['/', '/about', '/blog', '/contact', '/project', '/resume', '/experience', '/arcade'];
 
 async function fetchBlogSlugs() {
   // Optional: fetch blog slugs from the API if API_URL env var is set
